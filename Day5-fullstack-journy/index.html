@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Day 5 – Responsive Navbar</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header>
+    <nav class="navbar">
+      <div class="logo">🌸 Nira</div>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home" class="active">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="menu-icon" id="menuIcon">☰</div>
+    </nav>
+  </header>
+
+  <section id="home" class="hero">
+    <h1>Day 5 – Responsive Navigation Bar 🌐</h1>
+    <p>Building a modern responsive navbar using Flexbox, Media Queries & JavaScript 🚀</p>
+    <button class="btn">Explore More</button>
+  </section>
+
+  <section id="about" class="content">
+    <h2>About Me</h2>
+    <p>I’m Nira Bohara, a passionate learner on a 200-day full stack journey 💻.  
+       This navbar project helped me understand Flexbox alignment, responsive design, and interactivity!</p>
+  </section>
+
+  <section id="projects" class="content">
+    <h2>My Projects</h2>
+    <p>🔹 Day 1: HTML Basics  
+       🔹 Day 2: Portfolio Page  
+       🔹 Day 3: Responsive Layout  
+       🔹 Day 4: Profile Card Design  
+       🔹 Day 5: Responsive Navbar ✨</p>
+  </section>
+
+  <section id="contact" class="content">
+    <h2>Contact Me</h2>
+    <p>📧 <a href="mailto:nirabohara@gmail.com">nirabohara@gmail.com</a></p>
+    <p>🔗 <a href="https://github.com/Nira-Bohara" target="_blank">GitHub</a> | 
+       💼 <a href="https://www.linkedin.com/in/nira-bohara-41193236b/" target="_blank">LinkedIn</a></p>
+  </section>
+
+  <footer>
+    <p>© 2025 Nira Bohara | Day 5 – Responsive Navbar</p>
+  </footer>
+
+  <script>
+    const menuIcon = document.getElementById('menuIcon');
+    const navLinks = document.getElementById('navLinks');
+    const navItems = document.querySelectorAll('.nav-links a');
+
+    // Toggle menu
+    menuIcon.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+    });
+
+    // Smooth scroll + active link
+    navItems.forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        document.querySelector(link.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
+        navLinks.classList.remove('active');
+        navItems.forEach(l => l.classList.remove('active'));
+        link.classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>
